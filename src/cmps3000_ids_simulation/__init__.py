@@ -1,2 +1,3 @@
-def main() -> None:
-    print("Hello from cmps3000-ids-simulation!")
+from cmps3000_ids_simulation.ids_simulation import main
+
+__all__ = ["main"]

@@ -2,7 +2,7 @@
  
 A small Python program that acts like a simple **Intrusion Detection System (IDS)**.
 It reads fake network events, checks them against a few rules, and decides if each
-event is **NORMAL**, **SUSPICIOUS** or **BLOCK**.
+event is **NORMAL**, **SUSPICIOUS** or **BLOCKED**.
  
 This is Part C (CT System Modelling) of our Project 2 for
 Computational Thinking and Problem Solving (CMPS-3000-BSA), Group 3.
@@ -25,7 +25,7 @@ For each event, the program follows these steps:
 |---|---|
 | 0 - 1 | NORMAL |
 | 2 - 4 | SUSPICIOUS (allow, but send an alert) |
-| 5 or more | BLOCK |
+| 5 or more | BLOCKED |
  
 The brute force rule is based on Wazuh rule 5712 (many failed logins in a short time).
 The unusual traffic rule is based on Amazon GuardDuty (much more data than usual).
@@ -43,7 +43,7 @@ The program has 8 fake events. Two of them show the limits of a simple IDS:
  
 - `192.168.1.12` has 7 failed logins. This is just under the limit, so the attack is **not** detected (false negative).
 - `192.168.1.13` is a normal night backup job. It sends a lot of data at night, so it is marked SUSPICIOUS (false positive).
-Expected result: 3 NORMAL, 4 SUSPICIOUS, 1 BLOCK.
+Expected result: 3 NORMAL, 4 SUSPICIOUS, 1 BLOCKED.
  
 ## Requirements
  

@@ -1,7 +1,7 @@
 [project]
 name = "cmps3000-ids-simulation"
 version = "0.1.0"
-description = "Add your description here"
+description = "Mini IDS simulation for CMPS-3000 Project 2"
 readme = "README.md"
 authors = [
     { name = "Jason", email = "wujiajun1020@gmail.com" }

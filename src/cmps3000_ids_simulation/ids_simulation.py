@@ -70,26 +70,23 @@ def rule_odd_hour(event) -> int:
     return 0
 
 
-RULES = [
-    {"Brute force": rule_brute_force},
-    {"Unusual traffic": rule_unusual_traffic},
-    {"Port scan": rule_port_scan},
-    {"Odd hour": rule_odd_hour},
-]
+RULES = {
+    "Brute force": rule_brute_force,
+    "Unusual traffic": rule_unusual_traffic,
+    "Port scan": rule_port_scan,
+    "Odd hour": rule_odd_hour,
+}
 
 
 def check_rules(event) -> tuple[int, list[str]]:
     score = 0
     matched_rules = []
-    for rule in RULES:
-        for name, func in rule.items():
-            points = func(event)
-            if points > 0:
-                score += points
-                matched_rules.append(name)
-                print(
-                    f"Rule '{name}' matched for IP {event.ip}, adding {points} points."
-                )
+    for name, func in RULES.items():
+        points = func(event)
+        if points > 0:
+            score += points
+            matched_rules.append(name)
+            print(f"Rule '{name}' matched for IP {event.ip}, adding {points} points.")
     return score, matched_rules
 
 
@@ -98,7 +95,7 @@ def check_rules(event) -> tuple[int, list[str]]:
 
 def decide_action(score: int) -> str:
     if score >= BLOCK_SCORE:
-        return "BLOCK"
+        return "BLOCKED"
     elif score >= SUSPICIOUS_SCORE:
         return "SUSPICIOUS"
     else:
@@ -106,8 +103,7 @@ def decide_action(score: int) -> str:
 
 
 def main() -> None:
-    print("Hello from cmps3000-ids-simulation!")
-    counts = {"NORMAL": 0, "SUSPICIOUS": 0, "BLOCK": 0}
+    counts = {"NORMAL": 0, "SUSPICIOUS": 0, "BLOCKED": 0}
     events = load_events()
     for event in events:
         score, matched_rules = check_rules(event)
@@ -117,7 +113,7 @@ def main() -> None:
             f"Event from IP {event.ip} scored {score} points ({', '.join(matched_rules)}), action: {action}"
         )
     print(
-        f"Summary: {counts['NORMAL']} normal, {counts['SUSPICIOUS']} suspicious, {counts['BLOCK']} blocked."
+        f"Summary: {counts['NORMAL']} normal, {counts['SUSPICIOUS']} suspicious, {counts['BLOCKED']} blocked."
     )
 
 
